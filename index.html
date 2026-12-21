@@ -10,9 +10,48 @@
     <h1>Send Me Messages!</h1>
     <p id="count">0 messages!</p>
     <p>Hello darkness my <i>friend</i>!</p>
-    <p id="hint" hidden>Click where you want to place your gift!</p>
-    <img id="treeImg" src="tree.png" alt="christmas tree">
+    <small id="hint" hidden><b>Click</b> where you want to place the ball!</small>
+    <div id="tree">
+        <img id="treeImg" src="tree.png" alt="christmas tree">
+    </div>
     <button id="hangButton">leave me a gift!</button>
     <button id="cancelButton" class="outline" hidden>cancel :[</button>
+    <dialog id="writeBox">
+    <form id="form">
+        <h2>Send me a message!</h2>
+        <p>Pick a ball:</p>
+        <div id="picker">
+            <label><input type="radio" name="ball" value="o1.png" checked><img src="o1.png" alt="Ball 1"></label>
+            <label><input type="radio" name="ball" value="o2.png"><img src="o2.png" alt="Ball 2"></label>
+            <label><input type="radio" name="ball" value="o3.png"><img src="o3.png" alt="Ball 3"></label>
+        </div>
+        <label for="nameInput">your name</label>
+        <input id="nameInput" type="text" maxlength="30" required>
+ 
+        <label for="messageInput">your message</label>
+        <textarea id="messageInput" maxlength="200" rows="4" required></textarea>
+
+        <label for="slackInput">your slack user id (optional, for a thank you dm!)</label>
+        <input id="slackInput" type="text" maxlength="20">
+ 
+        <p class="note">Everyone will see your msg, so be careful!</p>
+ 
+        <button type="submit">Place the ball!</button>
+        <button type="button" id="formCancel" class="outline">cancel</button>
+    </form>
+    </dialog>
+    <dialog id="readBox">
+    <img id="readGift" alt="" width="80">
+    <p id="readMessage"></p>
+    <p id="readName" class="note"></p>
+    <button id="closeButton" class="outline">close</button>
+</dialog>
+
+
+
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="scripts.js"></script>
 </body>
 </html>

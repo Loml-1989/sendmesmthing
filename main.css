@@ -11,18 +11,44 @@ body {
     align-items: center;
     text-align: center;
     margin: 0;
-    padding: 16px;
+    padding: 24px 16px;
+    min-height: 100vh;
+    color: #f2eefb;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
+    background:
+        linear-gradient(rgba(18, 16, 34, 0.42), rgba(18, 16, 34, 0.52)),
+        url("bg.jpg") center 30% / cover no-repeat fixed;
 }
 
 h1 {
-    color: palevioletred;
+    color: #dcc4ec;
     font-size: 30px;
+}
+
+dialog {
+    background: #f6f3fc;
+    color: #1d1d24;
+    text-shadow: none;
+    border: none;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+dialog::backdrop {
+    background: rgba(15, 14, 28, 0.65);
 }
 
 #tree {
     position: relative;
     width: fit-content;
     margin: 16px auto;
+    border-radius: 10px;
+}
+
+#tree.placing {
+    outline: 2px dashed #ceb2df;
+    outline-offset: 6px;
+    cursor: crosshair;
 }
 
 #treeImg {
@@ -30,5 +56,68 @@ h1 {
     width: 300px;
     max-width: 80vw;
     height: auto;
-    margin: 16px auto;
+    filter: drop-shadow(0 0 18px rgba(235, 220, 255, 0.28));
+}
+
+.gift {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    transform: translate(-50%, -50%);
+    cursor: pointer;
+    filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.45));
+}
+
+#picker {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 8px 0 12px;
+}
+
+#picker input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+#picker img {
+    width: 56px;
+    height: 56px;
+    object-fit: contain;
+    padding: 4px;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+#picker input[type="radio"]:checked + img {
+    border-color: #6f74d4;
+}
+
+button {
+    font-family: inherit;
+    font-size: 16px;
+    padding: 8px 18px;
+    border: 2px solid #5f64c8;
+    border-radius: 999px;
+    background: #5f64c8;
+    color: #fff;
+    cursor: pointer;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+button.outline {
+    background: transparent;
+    color: #dcc4ec;
+    border-color: #ceb2df;
+}
+
+dialog button.outline {
+    color: #5f64c8;
+    border-color: #5f64c8;
 }
